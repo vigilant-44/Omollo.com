@@ -1,0 +1,231 @@
+/*
+Theme: Isaac Omollo — Junior Software Developer
+Design system: "The Ledger" — every section reads as a dated, accountable entry.
+Fonts: Fraunces (display) / Inter (body) / IBM Plex Mono (ledger labels)
+Unified stylesheet: theme + CV-section components (chips, flow, certs, form feedback, reveal).
+*/
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+/* 1. Tokens */
+:root{
+  --ink:#1B2430;--ink-soft:#2E3B4E;--paper:#EDE6D6;--paper-light:#F7F3E9;--white:#FFFFFF;
+  --ochre:#C6862E;--ochre-dark:#A66E22;--teal:#2E6E62;--teal-dark:#234F46;--rust:#B5482B;
+  --line:rgba(27,36,48,.16);--line-light:rgba(237,230,214,.22);--text-body:#4A4F58;
+  --font-display:'Fraunces',Georgia,serif;
+  --font-body:'Inter',-apple-system,sans-serif;
+  --font-mono:'IBM Plex Mono','Courier New',monospace;
+}
+
+/* 2. Base */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--font-body);font-size:16px;color:var(--text-body);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto}
+p{color:var(--text-body);line-height:1.7;font-size:16px}
+::selection{color:var(--white);background:var(--ochre)}
+a{color:var(--ochre-dark);text-decoration:none;transition:color .2s ease}
+a:hover{color:var(--rust)}
+a:focus-visible,button:focus-visible,.form-control:focus-visible{outline:2px solid var(--ochre);outline-offset:3px}
+.white{background:var(--paper-light)}
+h1,h2,h3{font-family:var(--font-display);color:var(--ink);font-weight:600;letter-spacing:-.01em}
+.container{max-width:1140px}
+.heading{padding:0 0 10px;margin-bottom:10px}
+.heading h2{font-size:38px;margin-bottom:6px}
+.heading h4{font-family:var(--font-mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ochre-dark);font-weight:500}
+.heading p{max-width:640px}
+.secPad{padding:90px 0}
+
+/* 3. Ledger signature elements */
+.ledger-eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre-dark);margin-bottom:18px}
+.ledger-eyebrow::before{content:'';width:8px;height:8px;background:var(--ochre);display:inline-block}
+.ledger-eyebrow--light{color:var(--ochre)}
+.ledger-rule{height:1px;width:100%;background-image:repeating-linear-gradient(to right,var(--ink) 0,var(--ink) 1px,transparent 1px,transparent 22px);opacity:.4;margin:20px 0 44px}
+.ledger-rule--light{background-image:repeating-linear-gradient(to right,var(--paper) 0,var(--paper) 1px,transparent 1px,transparent 22px);opacity:.35}
+
+/* 4. Header / nav */
+.header{position:fixed;width:100%;z-index:50;top:0;background:rgba(27,36,48,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line-light)}
+.header .navbar{margin:0;background:transparent!important;border:0}
+.header .navbar-brand{font-family:var(--font-display);font-size:26px;color:var(--paper)!important;padding:16px 15px}
+.navbar-brand b{color:var(--paper);font-weight:700}
+.logo{font-size:1.9em}
+.navbar-inverse .navbar-nav>li>a{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--paper)!important;padding:28px 16px!important;opacity:.75;transition:opacity .2s ease,color .2s ease}
+.navbar-inverse .navbar-nav>li>a[data-index]::before{content:attr(data-index) ' — ';color:var(--ochre)}
+.navbar-inverse .navbar-nav>li>a:hover,.navbar-inverse .navbar-nav>li>a:focus{color:var(--ochre)!important;opacity:1}
+.navbar-inverse .navbar-nav>.active>a,.navbar-inverse .navbar-nav>.active>a:hover,.navbar-inverse .navbar-nav>.active>a:focus{color:var(--ochre)!important;background:none;opacity:1}
+.navbar-inverse .navbar-toggle{border-color:var(--ochre);background-color:var(--ochre)}
+.navbar-inverse .navbar-toggle .icon-bar{background-color:var(--ink)}
+
+/* 5. Hero */
+.banner-container{width:100%;position:relative;background:var(--ink)}
+.banner-container>img{width:100%;min-height:640px;object-fit:cover;opacity:.34;filter:grayscale(35%)}
+.banner-content{position:absolute;z-index:3;top:0;left:0;right:0;height:100%;display:flex;align-items:center}
+.heroText{max-width:760px}
+.heroText .ledger-eyebrow{color:var(--ochre)}
+.heroText h2{border:none;color:var(--paper);text-transform:none;line-height:1.08;font-size:58px;font-weight:700;margin-bottom:26px}
+.heroText h2 span{display:block;font-family:var(--font-mono);font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--ochre);font-weight:500;margin-bottom:14px}
+.caption{border:none;color:#C9CFD8;padding:0;font-family:var(--font-body);text-transform:none;font-size:18px;max-width:560px;display:block;margin-bottom:34px;line-height:1.6}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-ctas .btn{font-family:var(--font-mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:14px 26px}
+
+/* 6. Buttons */
+.btn{border-radius:0!important;border:0;font-weight:500}
+.btn-primary{background:var(--ochre);color:var(--white)}
+.btn-primary:hover,.btn-primary:focus{background:var(--ochre-dark);color:var(--white)}
+.btn-outline-ledger{background:transparent;color:var(--paper);border:1px solid var(--line-light)!important}
+.btn-outline-ledger:hover{border-color:var(--ochre)!important;color:var(--ochre);background:transparent}
+
+/* 7. Intro + About */
+#introText{padding:90px 0;background:var(--paper-light);border-bottom:1px solid var(--line)}
+#introText h1{font-size:40px;margin-bottom:10px}
+#introText h2{font-size:22px;font-family:var(--font-mono);font-weight:500;letter-spacing:.02em;color:var(--teal-dark);margin-bottom:22px}
+#introText p{font-size:17px;max-width:720px}
+#aboutUs{padding:100px 0;background:var(--paper)}
+#aboutUs .tileBox img{width:100%;filter:grayscale(20%);border:1px solid var(--line)}
+#aboutUs .txtHead h2{font-size:34px;margin-bottom:4px}
+#aboutUs .txtHead h2 span{color:var(--ochre-dark)}
+#aboutUs .txtHead h3{font-family:var(--font-body);font-weight:600;font-size:17px;color:var(--teal-dark);margin:6px 0 2px}
+#aboutUs .txtHead h4{font-family:var(--font-mono);font-size:13px;letter-spacing:.04em;color:var(--text-body);font-weight:500;margin-bottom:20px}
+#aboutUs p{font-size:17px;max-width:640px;margin-bottom:14px}
+
+/* development-process flow */
+.cv-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:24px}
+.cv-flow span{padding:7px 12px;background:var(--ink);color:var(--paper);font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.cv-flow i{color:var(--ochre)}
+
+/* 8. Quote */
+.bg-parlex{background:var(--ink);background-image:none}
+.parlex-back{padding:70px 20px;background:var(--ink);color:var(--paper)!important;text-align:center}
+.parlex-back h2{font-family:var(--font-display);font-style:italic;font-weight:500;font-size:28px!important;color:var(--paper);max-width:780px;margin:0 auto;line-height:1.5}
+.parlex-back h2 span{display:block;font-family:var(--font-mono);font-style:normal;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ochre);margin-top:22px}
+
+/* 9. Shared components: icon block, chips, lists, sub-headings */
+.icon-block{width:62px;height:62px;background:var(--ink);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.icon-block i{font-size:26px;color:var(--ochre);margin:0}
+.cv-sub{font-family:var(--font-mono);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ochre-dark);margin:24px 0 6px}
+.chips{list-style:none;padding:0;margin:14px 0 24px;display:flex;flex-wrap:wrap;gap:8px}
+.chips-center{justify-content:center}
+.chips li{padding:6px 12px;border:1px solid var(--line);background:var(--paper-light);color:var(--ink);font-family:var(--font-mono);font-size:12px;letter-spacing:.02em;transition:border-color .2s,color .2s}
+.chips li:hover{border-color:var(--ochre);color:var(--ochre-dark)}
+.cv-list{list-style:none;padding:0;margin:0 0 15px}
+.cv-list li{position:relative;padding-left:20px;margin-bottom:8px;font-size:15px;line-height:1.6}
+.cv-list li::before{content:'';position:absolute;left:0;top:9px;width:7px;height:7px;background:var(--ochre)}
+.cv-clear{clear:both;padding-top:15px}
+
+/* 10. Skills */
+#skills{background:var(--paper-light);padding:100px 0}
+.skillContainer{margin:34px 0 20px}
+.skillBox{margin-bottom:24px}
+.skillBox>.icon-block,.skillBox>.chart-text,.skillBox>.chips{position:relative}
+.skillBox{padding:30px 24px 10px;background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--ochre);text-align:left}
+.skillBox .chart-text h4{font-family:var(--font-body);font-size:18px;font-weight:700;color:var(--ink);margin:0}
+.skillBox .chips{justify-content:flex-start}
+/* ledger rows (optional alternative layout) */
+.ledgerList{margin:40px 0 60px;border-top:1px solid var(--line)}
+.ledgerRow{display:flex;align-items:flex-start;gap:24px;padding:22px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ledgerRow .code{font-family:var(--font-mono);font-size:13px;color:var(--ochre-dark);min-width:130px;font-weight:600;padding-top:2px}
+.ledgerRow .desc{flex:1;min-width:240px}
+.ledgerRow .desc h4{font-family:var(--font-body);font-size:17px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.ledgerRow .desc p{font-size:15px;margin:0}
+.ledgerRow .tag{font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:6px 12px;border:1px solid var(--teal);color:var(--teal-dark);white-space:nowrap;height:fit-content}
+.ledgerRow.kept-human .tag{border-color:var(--rust);color:var(--rust)}
+.stackList{font-family:var(--font-mono);font-size:14px;color:var(--ink);letter-spacing:.02em;display:flex;flex-wrap:wrap;gap:10px 0}
+.stackList span{white-space:nowrap}
+.stackList span:not(:last-child)::after{content:'·';color:var(--ochre);margin:0 10px}
+
+/* 11. Experience */
+#experience{background:var(--paper)}
+.experience-details{border-top:1px solid var(--line);padding:34px 0 10px}
+.experience-details .col-md-6{margin-bottom:30px}
+.experience-details .icon-block{float:left;margin-right:22px}
+.experience-details h5{font-family:var(--font-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--teal-dark);margin:2px 0}
+.experience-details h4{font-family:var(--font-body);font-weight:700;font-size:19px;color:var(--ink);margin:2px 0 4px}
+.experience-details span{font-family:var(--font-mono);font-size:12px;color:var(--ochre-dark)}
+.experience-details .col-md-7,.experience-details .col-md-8{font-size:15px;padding-top:4px}
+
+/* 12. Education + Certifications */
+#education h4{font-family:var(--font-body);font-size:19px;font-weight:700;color:var(--ink);margin-bottom:6px}
+#education .cv-sub{margin-top:0}
+#education .row{margin-bottom:40px}
+#certifications{background:var(--paper)}
+.cert-row{margin-top:30px}
+.cert{height:calc(100% - 20px);min-height:180px;margin-bottom:20px;padding:28px 18px;text-align:center;background:var(--paper-light);border:1px solid var(--line);border-top:3px solid var(--teal);transition:transform .2s,border-color .2s}
+.cert:hover{transform:translateY(-3px);border-top-color:var(--ochre)}
+.cert i{display:block;font-size:34px;margin-bottom:12px;color:var(--teal-dark)}
+.cert h4{font-family:var(--font-body);font-size:16px;font-weight:600;color:var(--ink)}
+.badge-progress{display:inline-block;margin-top:10px;padding:3px 10px;background:var(--ochre);color:var(--ink);font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+.career-value{max-width:760px;margin:30px auto 0;padding-top:24px;border-top:1px dashed var(--line);text-align:center;font-size:16px}
+.career-value b{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ochre-dark)}
+
+/* 13. Portfolio (kept for when projects are added) */
+#portfolio{background:var(--ink);background-image:none}
+#portfolio .heading h2{color:var(--paper)}
+#portfolio .heading p{color:#A9B0BC}
+nav#filter{margin-bottom:40px}
+nav#filter a{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:8px 16px;border:1px solid var(--line-light);color:var(--paper);margin-bottom:8px;display:inline-block}
+nav#filter a.current,nav#filter a:hover{background:var(--ochre);border-color:var(--ochre);color:var(--ink)}
+.portfolio-item .portfolio-desc{background:rgba(27,36,48,.9)}
+.portfolio-item .portfolio-desc .folio-info h5{font-family:var(--font-mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;font-weight:500;color:var(--ochre)}
+.portfolio-item .portfolio-desc .folio-info p{font-family:var(--font-body);font-size:13px;color:var(--paper);margin-top:6px}
+
+/* 14. Contact */
+#contactUs{background:var(--paper-light);background-image:none}
+#contactUs .heading p{max-width:640px}
+#contactUs label{font-family:var(--font-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);margin-bottom:6px;display:block}
+#contactUs .form-control{border:none;border-bottom:1px solid var(--ink);background:transparent;border-radius:0;padding:10px 4px;box-shadow:none}
+#contactUs .form-control:focus{border-bottom:2px solid var(--ochre);box-shadow:none;outline:none}
+#contactUs .form-control.invalid{border-bottom:2px solid var(--rust)}
+#contactUs .btn-primary{margin-top:6px}
+#contactUs address{font-family:var(--font-mono);font-size:13px;line-height:1.9;color:var(--text-body);margin-bottom:14px}
+#contactUs h4{font-size:15px;margin-bottom:2px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink)}
+.result{margin-top:12px;font-family:var(--font-mono);font-size:13px;min-height:20px}
+.result.ok{color:var(--teal-dark)}
+.result.error{color:var(--rust)}
+
+/* 15. Footer + back-to-top */
+footer.copyright{background:var(--ink);border-top:1px solid var(--line-light);color:#98A0AC;padding:30px 0}
+footer.copyright span{font-family:var(--font-mono);font-size:12px;letter-spacing:.03em}
+.social a{color:#6B7480;font-size:18px;margin-right:14px}
+.social a:hover{color:var(--ochre)}
+.topHome{background:var(--ochre);border-radius:0;opacity:0;pointer-events:none;transition:opacity .3s,background .2s}
+.topHome:hover{background:var(--ochre-dark)}
+.topHome.show{opacity:1;pointer-events:auto}
+
+/* 16. Reveal-on-scroll (driven by js/portfolio.js) */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+.no-js .reveal{opacity:1;transform:none}
+
+/* 17. Responsive */
+@media (max-width:1199px){
+  .navbar-inverse .navbar-nav>li>a{padding:28px 10px!important;font-size:11px}
+}
+@media (max-width:991px){
+  .navbar-inverse .navbar-nav>li>a[data-index]::before{display:none}
+  .navbar-inverse .navbar-nav>li>a{padding:28px 7px!important;font-size:10px}
+  .heroText h2{font-size:42px}
+}
+@media (max-width:768px){
+  .navbar-inverse .navbar-nav>li>a{padding:12px 15px!important;font-size:12px}
+  .navbar-inverse .navbar-nav>li>a[data-index]::before{display:inline}
+  .banner-container>img{min-height:480px}
+  .heroText h2{font-size:34px}
+  .caption{font-size:16px}
+  .heading h2{font-size:28px}
+  #introText h1{font-size:30px}
+  .experience-details .col-md-6{display:block}
+  .experience-details .col-md-4,.experience-details .col-md-8{margin-bottom:10px}
+  .ledgerRow{flex-direction:column}
+  .ledgerRow .code{min-width:0}
+  .cv-flow i{display:none}
+}
+@media (max-width:480px){
+  .secPad,#introText,#aboutUs,#skills,#experience{padding:60px 0}
+  .heroText h2{font-size:28px}
+  .parlex-back h2{font-size:20px!important}
+  .skillBox{padding:24px 18px 6px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{transition-duration:.01ms!important}
+}
